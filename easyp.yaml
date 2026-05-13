@@ -1,0 +1,37 @@
+version: v1alpha
+
+deps:
+  - github.com/googleapis/googleapis@v0.0.0-20250130164258-dd1210af5bee414c9e606f5637e0eb0fd9d894e8
+
+generate:
+  inputs:
+    - directory:
+        path: api
+        root: .
+  managed:
+    enabled: true
+    override:
+      - file_option: go_package
+        path: api/dns/v1/dns.proto
+        value: github.com/alnoi/remote-dns-manager/generated/dnsapi;dnsapi
+  plugins:
+    - path: bin/protoc-gen-go
+      out: .
+      opts:
+        module: github.com/alnoi/remote-dns-manager
+    - path: bin/protoc-gen-go-grpc
+      out: .
+      opts:
+        module: github.com/alnoi/remote-dns-manager
+    - path: bin/protoc-gen-grpc-gateway
+      out: .
+      opts:
+        module: github.com/alnoi/remote-dns-manager
+
+lint:
+  use:
+    - PACKAGE_DEFINED
+    - IMPORT_USED
+    - MESSAGE_PASCAL_CASE
+    - FIELD_LOWER_SNAKE_CASE
+    - RPC_PASCAL_CASE

@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package dns.v1;
+
+option go_package = "github.com/alnoi/remote-dns-manager";
+
+import "google/api/annotations.proto";
+
+service DNSService {
+  rpc AddDNSServer(AddDNSServerRequest) returns (AddDNSServerResponse) {
+    option (google.api.http) = {
+      post: "/v1/dns"
+      body: "*"
+    };
+  }
+
+  rpc RemoveDNSServer(RemoveDNSServerRequest) returns (RemoveDNSServerResponse) {
+    option (google.api.http) = {
+      delete: "/v1/dns/{server}"
+    };
+  }
+
+  rpc ListDNSServers(ListDNSServersRequest) returns (ListDNSServersResponse) {
+    option (google.api.http) = {
+      get: "/v1/dns"
+    };
+  }
+}
+
+message AddDNSServerRequest {
+  string server = 1;
+}
+
+message AddDNSServerResponse {}
+
+message RemoveDNSServerRequest {
+  string server = 1;
+}
+
+message RemoveDNSServerResponse {}
+
+message ListDNSServersRequest {}
+
+message ListDNSServersResponse {
+  repeated string servers = 1;
+}

@@ -1,0 +1,10 @@
+services:
+  server:
+    build: .
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    environment:
+      DNS_GRPC_ADDR: ":50051"
+      DNS_HTTP_ADDR: ":8080"
+      DNS_RESOLV_CONF: "/tmp/resolv.conf"
