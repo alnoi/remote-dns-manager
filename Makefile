@@ -7,6 +7,7 @@ PROTOC_GEN_GO_GRPC := $(LOCAL_BIN)/protoc-gen-go-grpc
 PROTOC_GEN_GRPC_GATEWAY := $(LOCAL_BIN)/protoc-gen-grpc-gateway
 GOLANGCI_LINT := $(LOCAL_BIN)/golangci-lint
 EASYP := $(LOCAL_BIN)/easyp
+GOLANGCI_CONFIG := $(CURDIR)/.golangci.yml
 
 .PHONY: all
 all: generate lint test build
@@ -36,7 +37,7 @@ generate: bin-deps easyp.lock
 
 .PHONY: lint
 lint: generate
-	$(GOLANGCI_LINT) run ./...
+	$(GOLANGCI_LINT) run --config $(GOLANGCI_CONFIG) ./...
 
 .PHONY: test
 test: generate

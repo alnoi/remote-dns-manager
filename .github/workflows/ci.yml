@@ -22,5 +22,5 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Run checks
+      - name: Run generated, lint, tests and build
         run: make
